@@ -1,0 +1,2 @@
+include LICENSE LICENSE-FlagEmbedding LICENSE-HippoRAG
+recursive-include src/datamind_graph/capabilities/graph *.json *.txt *.md

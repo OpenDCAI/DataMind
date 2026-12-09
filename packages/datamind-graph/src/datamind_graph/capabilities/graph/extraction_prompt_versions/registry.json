@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "variants": [
+    "hy4_original_v1",
+    "deepseek_format_v1",
+    "deepseek_grounded_v1",
+    "deepseek_grounded_v2"
+  ],
+  "original_hy4_version": "hy4_original_v1",
+  "deepseek_recommendation": "Determined in a separate result artifact after the sealed study; no automatic production default change.",
+  "scope": "Extraction prompt diagnostics; no200-question test launched."
+}

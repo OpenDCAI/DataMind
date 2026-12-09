@@ -1,0 +1,1 @@
+These static tokenizer assets come from BAAI/bge-large-en-v1.5. The package includes the tokenizer configuration and vocabulary. See `LICENSE-FlagEmbedding` for the MIT license notice. [BAAI model card](https://huggingface.co/BAAI/bge-large-en-v1.5)
