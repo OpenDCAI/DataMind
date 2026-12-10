@@ -9,4 +9,7 @@ from . import sqlite  # noqa: F401
 # lean while letting the registry advertise capabilities.
 from . import mysql  # noqa: F401
 
+# Same for Postgres without psycopg installed.
+from . import postgres  # noqa: F401
+
 __all__: list[str] = []
