@@ -1,0 +1,10 @@
+.venv/
+*.egg-info/
+build/
+dist/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+/src/datamind_graph/_workspace_graph.py
+/src/datamind_graph/capabilities/graph/tokenizer_assets/tokenizer.json

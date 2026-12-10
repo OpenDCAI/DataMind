@@ -1,0 +1,14 @@
+{
+  "name": "datamind-graph",
+  "version": "0.2.0",
+  "description": "Build and query source-backed graphs with DataMind Graph.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "DataMind Graph",
+    "shortDescription": "Query graphs and inspect their source evidence.",
+    "developerName": "DataMind",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"]
+  }
+}

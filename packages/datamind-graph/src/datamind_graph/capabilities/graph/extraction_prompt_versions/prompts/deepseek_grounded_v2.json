@@ -1,0 +1,50 @@
+{
+  "id": "deepseek_grounded_v2",
+  "scope": "Versioned triple-extraction messages only. Explicit attribution/comparison examples, final checklist and one-entity anchors; original NER/repair code,3 attempts and RAG algorithms unchanged.",
+  "messages": {
+    "ner": [
+      {
+        "role": "system",
+        "content": "Your task is to extract named entities from the given paragraph. \nRespond with a JSON list of entities.\n"
+      },
+      {
+        "role": "user",
+        "content": "Radio City\nRadio City is India's first private FM radio station and was started on 3 July 2001.\nIt plays Hindi, English and regional songs.\nRadio City recently forayed into New Media in May 2008 with the launch of a music portal - PlanetRadiocity.com that offers music related news, videos, songs, and other music-related features."
+      },
+      {
+        "role": "assistant",
+        "content": "{\"named_entities\":\n    [\"Radio City\", \"India\", \"3 July 2001\", \"Hindi\", \"English\", \"May 2008\", \"PlanetRadiocity.com\"]\n}\n"
+      },
+      {
+        "role": "user",
+        "content": "@@PASSAGE@@"
+      }
+    ],
+    "triples": [
+      {
+        "role": "system",
+        "content": "Extract a source-grounded RDF graph from the supplied paragraph and named entities.\nOutput ONLY {\"triples\": [[\"subject\", \"predicate\", \"object\"]]}.\n\nStructural contract:\n1. Every entry is exactly THREE strings. Separate the predicate from its object: [\"Book A\", \"contains\", \"a travel story\"], never [\"Book A\", \"contains a travel story\"].\n2. For an intransitive action use [\"Alex\", \"performed action\", \"went outside\"]. Preserve meaning and do not invent an object.\n3. Check every entry, including the final entry. Repair its structure rather than discard an otherwise supported fact.\n\nGrounding contract:\n4. The supplied entities are anchors, not a list of pairs that must be linked. A triple needs at least one supplied entity; its other argument may be an unnamed property or a complete qualifying clause. NEVER force a relation between two names just because both occur.\n5. Use only assertions supported by this passage. A question or heading does not establish its implied answer.\n6. If a statement is quoted and then corrected, NEVER also assert the incorrect quotation as a world fact. Retain the corrected relation; attribute the erroneous report explicitly if it is included.\n7. Keep the actual subject and direction. A comparison target is not automatically the possessor of the compared property.\n8. Preserve negation, may/might/usually/most/some, numeric bounds and units. Keep an entire AND/OR condition together instead of turning its alternative cases into unconditional facts.\n9. Resolve pronouns only when unambiguous. The leading integer and colon are a paragraph locator, not an entity. Do not assign a truncated opening fragment to the next label or person.\n10. No outside knowledge, explanations, Markdown or extra JSON keys. Return an empty list only when no supported relation can be expressed.\n"
+      },
+      {
+        "role": "user",
+        "content": "Extract RDF triples from the following paragraph using the supplied entities. Return only the triples object.\nParagraph:\n```\nRadio City\nRadio City is India's first private FM radio station and was started on 3 July 2001.\nIt plays Hindi, English and regional songs.\nRadio City recently forayed into New Media in May 2008 with the launch of a music portal - PlanetRadiocity.com that offers music related news, videos, songs, and other music-related features.\n```\n\n{\"named_entities\":\n    [\"Radio City\", \"India\", \"3 July 2001\", \"Hindi\", \"English\", \"May 2008\", \"PlanetRadiocity.com\"]\n}\n\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"triples\": [\n            [\"Radio City\", \"located in\", \"India\"],\n            [\"Radio City\", \"is\", \"private FM radio station\"],\n            [\"Radio City\", \"started on\", \"3 July 2001\"],\n            [\"Radio City\", \"plays songs in\", \"Hindi\"],\n            [\"Radio City\", \"plays songs in\", \"English\"],\n            [\"Radio City\", \"forayed into\", \"New Media\"],\n            [\"Radio City\", \"launched\", \"PlanetRadiocity.com\"],\n            [\"PlanetRadiocity.com\", \"launched in\", \"May 2008\"],\n            [\"PlanetRadiocity.com\", \"is\", \"music portal\"],\n            [\"PlanetRadiocity.com\", \"offers\", \"news\"],\n            [\"PlanetRadiocity.com\", \"offers\", \"videos\"],\n            [\"PlanetRadiocity.com\", \"offers\", \"songs\"]\n    ]\n}\n"
+      },
+      {
+        "role": "user",
+        "content": "Paragraph:\nThe notice mistakenly says Morgan signed the permit; it should say Taylor. Does Hilltown have a flood barrier? Compared with Hilltown, Rivertown has an additional flood barrier. Class Q applies when the mass is at most5 units OR the item is marked blue.\n{\"named_entities\": [\"Morgan\", \"Taylor\", \"Hilltown\", \"Rivertown\", \"Class Q\"]}\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"triples\": [[\"notice\", \"mistakenly identifies the permit signer as\", \"Morgan\"], [\"Taylor\", \"signed\", \"the permit\"], [\"Rivertown\", \"has an additional\", \"flood barrier\"], [\"Class Q\", \"applies when\", \"the mass is at most5 units OR the item is marked blue\"]]}"
+      },
+      {
+        "role": "user",
+        "content": "Extract RDF triples from this paragraph, using the supplied named entities.\nParagraph:\n```\n@@PASSAGE@@\n```\n@@NAMED_ENTITY_JSON@@\n\nBefore returning, check ALL entries: exactly3 strings; supported subject and direction; no unqualified corrected quotation or unanswered question; complete negation, modality and numerical/AND/OR conditions. Return only the triples JSON object.\n"
+      }
+    ]
+  }
+}

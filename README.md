@@ -42,6 +42,8 @@ text client can support custom pipelines without adding an agent loop.
 
 ### Personal: local Codex plugin
 
+The standalone [DataMind Graph plugin](./plugins/datamind-graph/) provides a GraphRAG-only setup.
+
 ```bash
 python -m pip install -e .
 ./scripts/install_codex_plugin.sh
