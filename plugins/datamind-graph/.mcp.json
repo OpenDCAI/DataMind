@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "datamind-graph": {
+      "command": "./src/run_datamind_mcp.sh",
+      "args": [],
+      "cwd": "."
+    }
+  }
+}

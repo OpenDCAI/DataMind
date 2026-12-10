@@ -8,7 +8,7 @@ import sqlite3
 from collections import Counter
 from contextlib import closing
 from pathlib import Path
-from datamind.core.protocols import Edge, Entity, GraphPath, GraphTriple
+from .core.protocols import Edge, Entity, GraphPath, GraphTriple
 
 
 def connect(root):

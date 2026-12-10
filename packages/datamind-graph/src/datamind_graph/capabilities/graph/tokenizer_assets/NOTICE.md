@@ -1,0 +1,1 @@
+The build bundles `tokenizer.json` from BAAI/bge-large-en-v1.5 at revision `d4aa6901d3a41ba39fb536a557fa166f842b0e09`. See `LICENSE-FlagEmbedding` for the MIT license notice. [BAAI model card](https://huggingface.co/BAAI/bge-large-en-v1.5)
